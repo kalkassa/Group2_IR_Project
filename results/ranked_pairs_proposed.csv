@@ -1,0 +1,67 @@
+Rank,DocumentA,DocumentB,CosineSimilarity,JaccardBaseline,AboveThreshold,OverlapLevel,PassageMatches,MaxPassageOverlap,QuotedFlags,GroundTruthRelated,Category
+1,doc01_ir_source.txt,doc02_ir_exact_copy.txt,1.0,1.0,True,High overlap — priority review,9,1.0,0,True,exact_copy
+2,doc01_ir_source.txt,doc03_ir_near_duplicate.txt,0.6038,0.675,True,Moderate overlap — review recommended,2,0.4783,0,True,near_duplicate
+3,doc02_ir_exact_copy.txt,doc03_ir_near_duplicate.txt,0.6038,0.675,True,Moderate overlap — review recommended,2,0.4783,0,True,near_duplicate
+4,doc01_ir_source.txt,doc04_ir_partial_copy.txt,0.53,0.4414,True,Moderate overlap — review recommended,6,1.0,0,True,partial_copy
+5,doc02_ir_exact_copy.txt,doc04_ir_partial_copy.txt,0.53,0.4414,True,Moderate overlap — review recommended,6,1.0,0,True,partial_copy
+6,doc03_ir_near_duplicate.txt,doc04_ir_partial_copy.txt,0.3315,0.3419,True,Moderate overlap — review recommended,1,0.4783,0,True,partial_copy
+7,doc01_ir_source.txt,doc06_ir_cited_quote.txt,0.103,0.0957,False,Low overlap,1,0.68,1,False,negative
+8,doc02_ir_exact_copy.txt,doc06_ir_cited_quote.txt,0.103,0.0957,False,Low overlap,1,0.68,1,False,negative
+9,doc03_ir_near_duplicate.txt,doc06_ir_cited_quote.txt,0.0933,0.1081,False,Low overlap,0,0.0,0,False,negative
+10,doc03_ir_near_duplicate.txt,doc07_ir_same_topic.txt,0.0548,0.099,False,Low overlap,0,0.0,0,False,negative
+11,doc01_ir_source.txt,doc07_ir_same_topic.txt,0.0497,0.0928,False,Low overlap,0,0.0,0,False,negative
+12,doc02_ir_exact_copy.txt,doc07_ir_same_topic.txt,0.0497,0.0928,False,Low overlap,0,0.0,0,False,negative
+13,doc04_ir_partial_copy.txt,doc07_ir_same_topic.txt,0.042,0.0683,False,Low overlap,0,0.0,0,False,negative
+14,doc07_ir_same_topic.txt,doc08_ir_common_phrases.txt,0.041,0.055,False,Low overlap,0,0.0,0,False,negative
+15,doc03_ir_near_duplicate.txt,doc05_ir_paraphrased.txt,0.0389,0.0761,False,Low overlap,0,0.0,0,True,paraphrased
+16,doc03_ir_near_duplicate.txt,doc08_ir_common_phrases.txt,0.0385,0.0695,False,Low overlap,0,0.0,0,False,negative
+17,doc04_ir_partial_copy.txt,doc06_ir_cited_quote.txt,0.0381,0.0545,False,Low overlap,0,0.0,0,False,negative
+18,doc06_ir_cited_quote.txt,doc07_ir_same_topic.txt,0.0373,0.0588,False,Low overlap,0,0.0,0,False,negative
+19,doc01_ir_source.txt,doc05_ir_paraphrased.txt,0.0364,0.0758,False,Low overlap,0,0.0,0,True,paraphrased
+20,doc02_ir_exact_copy.txt,doc05_ir_paraphrased.txt,0.0364,0.0758,False,Low overlap,0,0.0,0,True,paraphrased
+21,doc04_ir_partial_copy.txt,doc05_ir_paraphrased.txt,0.0358,0.0732,False,Low overlap,0,0.0,0,True,paraphrased
+22,doc01_ir_source.txt,doc08_ir_common_phrases.txt,0.0341,0.0579,False,Low overlap,0,0.0,0,False,negative
+23,doc02_ir_exact_copy.txt,doc08_ir_common_phrases.txt,0.0341,0.0579,False,Low overlap,0,0.0,0,False,negative
+24,doc05_ir_paraphrased.txt,doc08_ir_common_phrases.txt,0.0325,0.0547,False,Low overlap,0,0.0,0,False,negative
+25,doc05_ir_paraphrased.txt,doc06_ir_cited_quote.txt,0.0316,0.0433,False,Low overlap,0,0.0,0,False,negative
+26,doc05_ir_paraphrased.txt,doc07_ir_same_topic.txt,0.0279,0.0569,False,Low overlap,0,0.0,0,False,negative
+27,doc04_ir_partial_copy.txt,doc08_ir_common_phrases.txt,0.0272,0.0452,False,Low overlap,0,0.0,0,False,negative
+28,doc08_ir_common_phrases.txt,doc09_database_systems.txt,0.0261,0.043,False,Low overlap,0,0.0,0,False,negative
+29,doc07_ir_same_topic.txt,doc09_database_systems.txt,0.0256,0.0354,False,Low overlap,0,0.0,0,False,negative
+30,doc08_ir_common_phrases.txt,doc12_agriculture_unrelated.txt,0.0251,0.0398,False,Low overlap,0,0.0,0,False,negative
+31,doc09_database_systems.txt,doc11_climate_unrelated.txt,0.0242,0.0258,False,Low overlap,0,0.0,0,False,negative
+32,doc06_ir_cited_quote.txt,doc09_database_systems.txt,0.0233,0.0365,False,Low overlap,0,0.0,0,False,negative
+33,doc01_ir_source.txt,doc09_database_systems.txt,0.0227,0.0428,False,Low overlap,0,0.0,0,False,negative
+34,doc02_ir_exact_copy.txt,doc09_database_systems.txt,0.0227,0.0428,False,Low overlap,0,0.0,0,False,negative
+35,doc03_ir_near_duplicate.txt,doc09_database_systems.txt,0.022,0.043,False,Low overlap,0,0.0,0,False,negative
+36,doc07_ir_same_topic.txt,doc12_agriculture_unrelated.txt,0.0216,0.0329,False,Low overlap,0,0.0,0,False,negative
+37,doc05_ir_paraphrased.txt,doc11_climate_unrelated.txt,0.0205,0.0284,False,Low overlap,0,0.0,0,False,negative
+38,doc08_ir_common_phrases.txt,doc11_climate_unrelated.txt,0.0202,0.0302,False,Low overlap,0,0.0,0,False,negative
+39,doc06_ir_cited_quote.txt,doc08_ir_common_phrases.txt,0.0181,0.0302,False,Low overlap,0,0.0,0,False,negative
+40,doc05_ir_paraphrased.txt,doc09_database_systems.txt,0.0165,0.03,False,Low overlap,0,0.0,0,False,negative
+41,doc04_ir_partial_copy.txt,doc09_database_systems.txt,0.0157,0.0306,False,Low overlap,0,0.0,0,False,negative
+42,doc03_ir_near_duplicate.txt,doc11_climate_unrelated.txt,0.0154,0.0302,False,Low overlap,0,0.0,0,False,negative
+43,doc11_climate_unrelated.txt,doc12_agriculture_unrelated.txt,0.0147,0.0239,False,Low overlap,0,0.0,0,False,negative
+44,doc10_cardiology_unrelated.txt,doc11_climate_unrelated.txt,0.0141,0.0208,False,Low overlap,0,0.0,0,False,negative
+45,doc03_ir_near_duplicate.txt,doc12_agriculture_unrelated.txt,0.0132,0.0245,False,Low overlap,0,0.0,0,False,negative
+46,doc01_ir_source.txt,doc11_climate_unrelated.txt,0.0121,0.0198,False,Low overlap,0,0.0,0,False,negative
+47,doc02_ir_exact_copy.txt,doc11_climate_unrelated.txt,0.0121,0.0198,False,Low overlap,0,0.0,0,False,negative
+48,doc10_cardiology_unrelated.txt,doc12_agriculture_unrelated.txt,0.0113,0.0152,False,Low overlap,0,0.0,0,False,negative
+49,doc07_ir_same_topic.txt,doc11_climate_unrelated.txt,0.0106,0.0189,False,Low overlap,0,0.0,0,False,negative
+50,doc09_database_systems.txt,doc10_cardiology_unrelated.txt,0.0103,0.0221,False,Low overlap,0,0.0,0,False,negative
+51,doc01_ir_source.txt,doc12_agriculture_unrelated.txt,0.0102,0.0194,False,Low overlap,0,0.0,0,False,negative
+52,doc02_ir_exact_copy.txt,doc12_agriculture_unrelated.txt,0.0102,0.0194,False,Low overlap,0,0.0,0,False,negative
+53,doc09_database_systems.txt,doc12_agriculture_unrelated.txt,0.0095,0.015,False,Low overlap,0,0.0,0,False,negative
+54,doc08_ir_common_phrases.txt,doc10_cardiology_unrelated.txt,0.0089,0.016,False,Low overlap,0,0.0,0,False,negative
+55,doc01_ir_source.txt,doc10_cardiology_unrelated.txt,0.0085,0.0159,False,Low overlap,0,0.0,0,False,negative
+56,doc02_ir_exact_copy.txt,doc10_cardiology_unrelated.txt,0.0085,0.0159,False,Low overlap,0,0.0,0,False,negative
+57,doc04_ir_partial_copy.txt,doc12_agriculture_unrelated.txt,0.0078,0.014,False,Low overlap,0,0.0,0,False,negative
+58,doc04_ir_partial_copy.txt,doc11_climate_unrelated.txt,0.0059,0.0095,False,Low overlap,0,0.0,0,False,negative
+59,doc05_ir_paraphrased.txt,doc12_agriculture_unrelated.txt,0.0059,0.0091,False,Low overlap,0,0.0,0,False,negative
+60,doc06_ir_cited_quote.txt,doc10_cardiology_unrelated.txt,0.0036,0.0051,False,Low overlap,0,0.0,0,False,negative
+61,doc06_ir_cited_quote.txt,doc11_climate_unrelated.txt,0.0036,0.0048,False,Low overlap,0,0.0,0,False,negative
+62,doc06_ir_cited_quote.txt,doc12_agriculture_unrelated.txt,0.0035,0.0047,False,Low overlap,0,0.0,0,False,negative
+63,doc07_ir_same_topic.txt,doc10_cardiology_unrelated.txt,0.0034,0.005,False,Low overlap,0,0.0,0,False,negative
+64,doc03_ir_near_duplicate.txt,doc10_cardiology_unrelated.txt,0.0026,0.0053,False,Low overlap,0,0.0,0,False,negative
+65,doc05_ir_paraphrased.txt,doc10_cardiology_unrelated.txt,0.0022,0.005,False,Low overlap,0,0.0,0,False,negative
+66,doc04_ir_partial_copy.txt,doc10_cardiology_unrelated.txt,0.0,0.0,False,Low overlap,0,0.0,0,False,negative

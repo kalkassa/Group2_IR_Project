@@ -1,0 +1,2667 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-25T17:17:57.579240+00:00",
+    "os": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+    "cpu_count": 4,
+    "python_version": "3.14.11",
+    "packages": {
+      "streamlit": "1.68.0",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pypdf": "7.4.2",
+      "python-docx": "1.2.0",
+      "pillow": "13.0.0"
+    }
+  },
+  "corpus": {
+    "name": "Group 2 Academic Similarity Screening Sample Corpus",
+    "document_count": 12,
+    "total_pairs": 66,
+    "positive_pairs": 10,
+    "negative_pairs": 56,
+    "default_threshold": 0.3,
+    "doc_stats": [
+      {
+        "document": "doc01_ir_source.txt",
+        "characters": 1324,
+        "raw_tokens": 187,
+        "processed_tokens": 123,
+        "unique_terms": 101,
+        "sentences": 9
+      },
+      {
+        "document": "doc02_ir_exact_copy.txt",
+        "characters": 1324,
+        "raw_tokens": 187,
+        "processed_tokens": 123,
+        "unique_terms": 101,
+        "sentences": 9
+      },
+      {
+        "document": "doc03_ir_near_duplicate.txt",
+        "characters": 1320,
+        "raw_tokens": 187,
+        "processed_tokens": 126,
+        "unique_terms": 100,
+        "sentences": 9
+      },
+      {
+        "document": "doc04_ir_partial_copy.txt",
+        "characters": 1333,
+        "raw_tokens": 188,
+        "processed_tokens": 124,
+        "unique_terms": 108,
+        "sentences": 10
+      },
+      {
+        "document": "doc05_ir_paraphrased.txt",
+        "characters": 1240,
+        "raw_tokens": 152,
+        "processed_tokens": 119,
+        "unique_terms": 112,
+        "sentences": 9
+      },
+      {
+        "document": "doc06_ir_cited_quote.txt",
+        "characters": 1181,
+        "raw_tokens": 144,
+        "processed_tokens": 112,
+        "unique_terms": 105,
+        "sentences": 7
+      },
+      {
+        "document": "doc07_ir_same_topic.txt",
+        "characters": 1265,
+        "raw_tokens": 164,
+        "processed_tokens": 125,
+        "unique_terms": 111,
+        "sentences": 8
+      },
+      {
+        "document": "doc08_ir_common_phrases.txt",
+        "characters": 1101,
+        "raw_tokens": 137,
+        "processed_tokens": 106,
+        "unique_terms": 100,
+        "sentences": 7
+      },
+      {
+        "document": "doc09_database_systems.txt",
+        "characters": 1065,
+        "raw_tokens": 136,
+        "processed_tokens": 104,
+        "unique_terms": 94,
+        "sentences": 7
+      },
+      {
+        "document": "doc10_cardiology_unrelated.txt",
+        "characters": 1096,
+        "raw_tokens": 147,
+        "processed_tokens": 102,
+        "unique_terms": 91,
+        "sentences": 7
+      },
+      {
+        "document": "doc11_climate_unrelated.txt",
+        "characters": 1135,
+        "raw_tokens": 138,
+        "processed_tokens": 112,
+        "unique_terms": 105,
+        "sentences": 7
+      },
+      {
+        "document": "doc12_agriculture_unrelated.txt",
+        "characters": 1129,
+        "raw_tokens": 140,
+        "processed_tokens": 116,
+        "unique_terms": 109,
+        "sentences": 6
+      }
+    ]
+  },
+  "baseline_comparison": [
+    {
+      "id": "baseline_jaccard",
+      "label": "Baseline A: Token-Set Jaccard (stemmed, no stopwords)",
+      "vocab_size": null,
+      "mean_ms": 18.781,
+      "std_ms": 3.741,
+      "average_precision": 0.8335,
+      "mean_pos_score": 0.3876,
+      "mean_neg_score": 0.0367,
+      "score_gap": 0.3508,
+      "at_default_threshold": {
+        "threshold": 0.3,
+        "TP": 6,
+        "FP": 0,
+        "FN": 4,
+        "TN": 56,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1_score": 0.75,
+        "specificity": 1.0,
+        "accuracy": 0.9394
+      },
+      "best_f1_metrics": {
+        "threshold": 0.15,
+        "TP": 6,
+        "FP": 0,
+        "FN": 4,
+        "TN": 56,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1_score": 0.75,
+        "specificity": 1.0,
+        "accuracy": 0.9394
+      },
+      "category_recall_at_default": {
+        "exact_copy": {
+          "count": 1,
+          "detected": 1,
+          "recall": 1.0,
+          "mean_score": 1.0
+        },
+        "near_duplicate": {
+          "count": 2,
+          "detected": 2,
+          "recall": 1.0,
+          "mean_score": 0.675
+        },
+        "paraphrased": {
+          "count": 4,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_score": 0.0752
+        },
+        "partial_copy": {
+          "count": 3,
+          "detected": 3,
+          "recall": 1.0,
+          "mean_score": 0.4082
+        }
+      }
+    },
+    {
+      "id": "baseline_tfidf_raw",
+      "label": "Baseline B: Raw TF-IDF (unigram, no stopwords/stemming)",
+      "vocab_size": 995,
+      "mean_ms": 11.819,
+      "std_ms": 4.266,
+      "average_precision": 0.7229,
+      "mean_pos_score": 0.4781,
+      "mean_neg_score": 0.0855,
+      "score_gap": 0.3926,
+      "at_default_threshold": {
+        "threshold": 0.3,
+        "TP": 6,
+        "FP": 0,
+        "FN": 4,
+        "TN": 56,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1_score": 0.75,
+        "specificity": 1.0,
+        "accuracy": 0.9394
+      },
+      "best_f1_metrics": {
+        "threshold": 0.2,
+        "TP": 6,
+        "FP": 0,
+        "FN": 4,
+        "TN": 56,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1_score": 0.75,
+        "specificity": 1.0,
+        "accuracy": 0.9394
+      },
+      "category_recall_at_default": {
+        "exact_copy": {
+          "count": 1,
+          "detected": 1,
+          "recall": 1.0,
+          "mean_score": 1.0
+        },
+        "near_duplicate": {
+          "count": 2,
+          "detected": 2,
+          "recall": 1.0,
+          "mean_score": 0.8004
+        },
+        "paraphrased": {
+          "count": 4,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_score": 0.0957
+        },
+        "partial_copy": {
+          "count": 3,
+          "detected": 3,
+          "recall": 1.0,
+          "mean_score": 0.5992
+        }
+      }
+    },
+    {
+      "id": "ablation_tfidf_unigram",
+      "label": "Variant C: Preprocessed TF-IDF (unigram, stemmed, sublinear)",
+      "vocab_size": 775,
+      "mean_ms": 30.574,
+      "std_ms": 7.687,
+      "average_precision": 0.7814,
+      "mean_pos_score": 0.4489,
+      "mean_neg_score": 0.0474,
+      "score_gap": 0.4014,
+      "at_default_threshold": {
+        "threshold": 0.3,
+        "TP": 6,
+        "FP": 0,
+        "FN": 4,
+        "TN": 56,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1_score": 0.75,
+        "specificity": 1.0,
+        "accuracy": 0.9394
+      },
+      "best_f1_metrics": {
+        "threshold": 0.2,
+        "TP": 6,
+        "FP": 0,
+        "FN": 4,
+        "TN": 56,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1_score": 0.75,
+        "specificity": 1.0,
+        "accuracy": 0.9394
+      },
+      "category_recall_at_default": {
+        "exact_copy": {
+          "count": 1,
+          "detected": 1,
+          "recall": 1.0,
+          "mean_score": 1.0
+        },
+        "near_duplicate": {
+          "count": 2,
+          "detected": 2,
+          "recall": 1.0,
+          "mean_score": 0.7799
+        },
+        "paraphrased": {
+          "count": 4,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_score": 0.0798
+        },
+        "partial_copy": {
+          "count": 3,
+          "detected": 3,
+          "recall": 1.0,
+          "mean_score": 0.5365
+        }
+      }
+    },
+    {
+      "id": "proposed_tfidf_bigram",
+      "label": "Proposed: Preprocessed TF-IDF (1-2 gram, stemmed, sublinear)",
+      "vocab_size": 1873,
+      "mean_ms": 28.636,
+      "std_ms": 4.091,
+      "average_precision": 0.7814,
+      "mean_pos_score": 0.3747,
+      "mean_neg_score": 0.0241,
+      "score_gap": 0.3505,
+      "at_default_threshold": {
+        "threshold": 0.3,
+        "TP": 6,
+        "FP": 0,
+        "FN": 4,
+        "TN": 56,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1_score": 0.75,
+        "specificity": 1.0,
+        "accuracy": 0.9394
+      },
+      "best_f1_metrics": {
+        "threshold": 0.15,
+        "TP": 6,
+        "FP": 0,
+        "FN": 4,
+        "TN": 56,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1_score": 0.75,
+        "specificity": 1.0,
+        "accuracy": 0.9394
+      },
+      "category_recall_at_default": {
+        "exact_copy": {
+          "count": 1,
+          "detected": 1,
+          "recall": 1.0,
+          "mean_score": 1.0
+        },
+        "near_duplicate": {
+          "count": 2,
+          "detected": 2,
+          "recall": 1.0,
+          "mean_score": 0.6038
+        },
+        "paraphrased": {
+          "count": 4,
+          "detected": 0,
+          "recall": 0.0,
+          "mean_score": 0.0369
+        },
+        "partial_copy": {
+          "count": 3,
+          "detected": 3,
+          "recall": 1.0,
+          "mean_score": 0.4638
+        }
+      }
+    }
+  ],
+  "threshold_sweep_proposed": [
+    {
+      "threshold": 0.05,
+      "TP": 6,
+      "FP": 4,
+      "FN": 4,
+      "TN": 52,
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1_score": 0.6,
+      "specificity": 0.9286,
+      "accuracy": 0.8788
+    },
+    {
+      "threshold": 0.1,
+      "TP": 6,
+      "FP": 2,
+      "FN": 4,
+      "TN": 54,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1_score": 0.6667,
+      "specificity": 0.9643,
+      "accuracy": 0.9091
+    },
+    {
+      "threshold": 0.15,
+      "TP": 6,
+      "FP": 0,
+      "FN": 4,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1_score": 0.75,
+      "specificity": 1.0,
+      "accuracy": 0.9394
+    },
+    {
+      "threshold": 0.2,
+      "TP": 6,
+      "FP": 0,
+      "FN": 4,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1_score": 0.75,
+      "specificity": 1.0,
+      "accuracy": 0.9394
+    },
+    {
+      "threshold": 0.25,
+      "TP": 6,
+      "FP": 0,
+      "FN": 4,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1_score": 0.75,
+      "specificity": 1.0,
+      "accuracy": 0.9394
+    },
+    {
+      "threshold": 0.3,
+      "TP": 6,
+      "FP": 0,
+      "FN": 4,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1_score": 0.75,
+      "specificity": 1.0,
+      "accuracy": 0.9394
+    },
+    {
+      "threshold": 0.35,
+      "TP": 5,
+      "FP": 0,
+      "FN": 5,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1_score": 0.6667,
+      "specificity": 1.0,
+      "accuracy": 0.9242
+    },
+    {
+      "threshold": 0.4,
+      "TP": 5,
+      "FP": 0,
+      "FN": 5,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1_score": 0.6667,
+      "specificity": 1.0,
+      "accuracy": 0.9242
+    },
+    {
+      "threshold": 0.45,
+      "TP": 5,
+      "FP": 0,
+      "FN": 5,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1_score": 0.6667,
+      "specificity": 1.0,
+      "accuracy": 0.9242
+    },
+    {
+      "threshold": 0.5,
+      "TP": 5,
+      "FP": 0,
+      "FN": 5,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1_score": 0.6667,
+      "specificity": 1.0,
+      "accuracy": 0.9242
+    },
+    {
+      "threshold": 0.55,
+      "TP": 3,
+      "FP": 0,
+      "FN": 7,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.3,
+      "f1_score": 0.4615,
+      "specificity": 1.0,
+      "accuracy": 0.8939
+    },
+    {
+      "threshold": 0.6,
+      "TP": 3,
+      "FP": 0,
+      "FN": 7,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.3,
+      "f1_score": 0.4615,
+      "specificity": 1.0,
+      "accuracy": 0.8939
+    },
+    {
+      "threshold": 0.65,
+      "TP": 1,
+      "FP": 0,
+      "FN": 9,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1_score": 0.1818,
+      "specificity": 1.0,
+      "accuracy": 0.8636
+    },
+    {
+      "threshold": 0.7,
+      "TP": 1,
+      "FP": 0,
+      "FN": 9,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1_score": 0.1818,
+      "specificity": 1.0,
+      "accuracy": 0.8636
+    },
+    {
+      "threshold": 0.75,
+      "TP": 1,
+      "FP": 0,
+      "FN": 9,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1_score": 0.1818,
+      "specificity": 1.0,
+      "accuracy": 0.8636
+    },
+    {
+      "threshold": 0.8,
+      "TP": 1,
+      "FP": 0,
+      "FN": 9,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1_score": 0.1818,
+      "specificity": 1.0,
+      "accuracy": 0.8636
+    },
+    {
+      "threshold": 0.85,
+      "TP": 1,
+      "FP": 0,
+      "FN": 9,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1_score": 0.1818,
+      "specificity": 1.0,
+      "accuracy": 0.8636
+    },
+    {
+      "threshold": 0.9,
+      "TP": 1,
+      "FP": 0,
+      "FN": 9,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1_score": 0.1818,
+      "specificity": 1.0,
+      "accuracy": 0.8636
+    },
+    {
+      "threshold": 0.95,
+      "TP": 1,
+      "FP": 0,
+      "FN": 9,
+      "TN": 56,
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1_score": 0.1818,
+      "specificity": 1.0,
+      "accuracy": 0.8636
+    }
+  ],
+  "passage_evaluation": [
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc02_ir_exact_copy.txt",
+      "case_type": "exact_copy",
+      "sentence_matches": 9,
+      "sentence_max_overlap": 1.0,
+      "sentence_quoted_flags": 0,
+      "stemmed_sentence_matches": 9,
+      "window_matches": 25,
+      "window_max_overlap": 1.0
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc03_ir_near_duplicate.txt",
+      "case_type": "near_duplicate",
+      "sentence_matches": 2,
+      "sentence_max_overlap": 0.4783,
+      "sentence_quoted_flags": 0,
+      "stemmed_sentence_matches": 2,
+      "window_matches": 6,
+      "window_max_overlap": 0.4483
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc04_ir_partial_copy.txt",
+      "case_type": "partial_copy",
+      "sentence_matches": 6,
+      "sentence_max_overlap": 1.0,
+      "sentence_quoted_flags": 0,
+      "stemmed_sentence_matches": 6,
+      "window_matches": 22,
+      "window_max_overlap": 0.8261
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc05_ir_paraphrased.txt",
+      "case_type": "paraphrased",
+      "sentence_matches": 0,
+      "sentence_max_overlap": 0.0,
+      "sentence_quoted_flags": 0,
+      "stemmed_sentence_matches": 0,
+      "window_matches": 0,
+      "window_max_overlap": 0.0
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc06_ir_cited_quote.txt",
+      "case_type": "legitimate_cited_quote",
+      "sentence_matches": 1,
+      "sentence_max_overlap": 0.68,
+      "sentence_quoted_flags": 1,
+      "stemmed_sentence_matches": 1,
+      "window_matches": 2,
+      "window_max_overlap": 0.68
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc07_ir_same_topic.txt",
+      "case_type": "independent_same_topic",
+      "sentence_matches": 0,
+      "sentence_max_overlap": 0.0,
+      "sentence_quoted_flags": 0,
+      "stemmed_sentence_matches": 0,
+      "window_matches": 0,
+      "window_max_overlap": 0.0
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc08_ir_common_phrases.txt",
+      "case_type": "boilerplate_phrases",
+      "sentence_matches": 0,
+      "sentence_max_overlap": 0.0,
+      "sentence_quoted_flags": 0,
+      "stemmed_sentence_matches": 0,
+      "window_matches": 0,
+      "window_max_overlap": 0.0
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "case_type": "unrelated",
+      "sentence_matches": 0,
+      "sentence_max_overlap": 0.0,
+      "sentence_quoted_flags": 0,
+      "stemmed_sentence_matches": 0,
+      "window_matches": 0,
+      "window_max_overlap": 0.0
+    }
+  ],
+  "error_analysis_at_default": {
+    "false_positives": [],
+    "false_negatives": [
+      {
+        "document_a": "doc03_ir_near_duplicate.txt",
+        "document_b": "doc05_ir_paraphrased.txt",
+        "score": 0.0389,
+        "is_positive": true,
+        "category": "paraphrased"
+      },
+      {
+        "document_a": "doc01_ir_source.txt",
+        "document_b": "doc05_ir_paraphrased.txt",
+        "score": 0.0364,
+        "is_positive": true,
+        "category": "paraphrased"
+      },
+      {
+        "document_a": "doc02_ir_exact_copy.txt",
+        "document_b": "doc05_ir_paraphrased.txt",
+        "score": 0.0364,
+        "is_positive": true,
+        "category": "paraphrased"
+      },
+      {
+        "document_a": "doc04_ir_partial_copy.txt",
+        "document_b": "doc05_ir_paraphrased.txt",
+        "score": 0.0358,
+        "is_positive": true,
+        "category": "paraphrased"
+      }
+    ],
+    "hardest_negatives_top5": [
+      {
+        "document_a": "doc01_ir_source.txt",
+        "document_b": "doc06_ir_cited_quote.txt",
+        "score": 0.103,
+        "is_positive": false,
+        "category": "negative"
+      },
+      {
+        "document_a": "doc02_ir_exact_copy.txt",
+        "document_b": "doc06_ir_cited_quote.txt",
+        "score": 0.103,
+        "is_positive": false,
+        "category": "negative"
+      },
+      {
+        "document_a": "doc03_ir_near_duplicate.txt",
+        "document_b": "doc06_ir_cited_quote.txt",
+        "score": 0.0933,
+        "is_positive": false,
+        "category": "negative"
+      },
+      {
+        "document_a": "doc03_ir_near_duplicate.txt",
+        "document_b": "doc07_ir_same_topic.txt",
+        "score": 0.0548,
+        "is_positive": false,
+        "category": "negative"
+      },
+      {
+        "document_a": "doc01_ir_source.txt",
+        "document_b": "doc07_ir_same_topic.txt",
+        "score": 0.0497,
+        "is_positive": false,
+        "category": "negative"
+      }
+    ],
+    "lowest_positives_top5": [
+      {
+        "document_a": "doc04_ir_partial_copy.txt",
+        "document_b": "doc05_ir_paraphrased.txt",
+        "score": 0.0358,
+        "is_positive": true,
+        "category": "paraphrased"
+      },
+      {
+        "document_a": "doc01_ir_source.txt",
+        "document_b": "doc05_ir_paraphrased.txt",
+        "score": 0.0364,
+        "is_positive": true,
+        "category": "paraphrased"
+      },
+      {
+        "document_a": "doc02_ir_exact_copy.txt",
+        "document_b": "doc05_ir_paraphrased.txt",
+        "score": 0.0364,
+        "is_positive": true,
+        "category": "paraphrased"
+      },
+      {
+        "document_a": "doc03_ir_near_duplicate.txt",
+        "document_b": "doc05_ir_paraphrased.txt",
+        "score": 0.0389,
+        "is_positive": true,
+        "category": "paraphrased"
+      },
+      {
+        "document_a": "doc03_ir_near_duplicate.txt",
+        "document_b": "doc04_ir_partial_copy.txt",
+        "score": 0.3315,
+        "is_positive": true,
+        "category": "partial_copy"
+      }
+    ]
+  },
+  "similarity_matrix_proposed": {
+    "names": [
+      "doc01_ir_source.txt",
+      "doc02_ir_exact_copy.txt",
+      "doc03_ir_near_duplicate.txt",
+      "doc04_ir_partial_copy.txt",
+      "doc05_ir_paraphrased.txt",
+      "doc06_ir_cited_quote.txt",
+      "doc07_ir_same_topic.txt",
+      "doc08_ir_common_phrases.txt",
+      "doc09_database_systems.txt",
+      "doc10_cardiology_unrelated.txt",
+      "doc11_climate_unrelated.txt",
+      "doc12_agriculture_unrelated.txt"
+    ],
+    "matrix": [
+      [
+        1.0,
+        1.0,
+        0.6038,
+        0.53,
+        0.0364,
+        0.103,
+        0.0497,
+        0.0341,
+        0.0227,
+        0.0085,
+        0.0121,
+        0.0102
+      ],
+      [
+        1.0,
+        1.0,
+        0.6038,
+        0.53,
+        0.0364,
+        0.103,
+        0.0497,
+        0.0341,
+        0.0227,
+        0.0085,
+        0.0121,
+        0.0102
+      ],
+      [
+        0.6038,
+        0.6038,
+        1.0,
+        0.3315,
+        0.0389,
+        0.0933,
+        0.0548,
+        0.0385,
+        0.022,
+        0.0026,
+        0.0154,
+        0.0132
+      ],
+      [
+        0.53,
+        0.53,
+        0.3315,
+        1.0,
+        0.0358,
+        0.0381,
+        0.042,
+        0.0272,
+        0.0157,
+        0.0,
+        0.0059,
+        0.0078
+      ],
+      [
+        0.0364,
+        0.0364,
+        0.0389,
+        0.0358,
+        1.0,
+        0.0316,
+        0.0279,
+        0.0325,
+        0.0165,
+        0.0022,
+        0.0205,
+        0.0059
+      ],
+      [
+        0.103,
+        0.103,
+        0.0933,
+        0.0381,
+        0.0316,
+        1.0,
+        0.0373,
+        0.0181,
+        0.0233,
+        0.0036,
+        0.0036,
+        0.0035
+      ],
+      [
+        0.0497,
+        0.0497,
+        0.0548,
+        0.042,
+        0.0279,
+        0.0373,
+        1.0,
+        0.041,
+        0.0256,
+        0.0034,
+        0.0106,
+        0.0216
+      ],
+      [
+        0.0341,
+        0.0341,
+        0.0385,
+        0.0272,
+        0.0325,
+        0.0181,
+        0.041,
+        1.0,
+        0.0261,
+        0.0089,
+        0.0202,
+        0.0251
+      ],
+      [
+        0.0227,
+        0.0227,
+        0.022,
+        0.0157,
+        0.0165,
+        0.0233,
+        0.0256,
+        0.0261,
+        1.0,
+        0.0103,
+        0.0242,
+        0.0095
+      ],
+      [
+        0.0085,
+        0.0085,
+        0.0026,
+        0.0,
+        0.0022,
+        0.0036,
+        0.0034,
+        0.0089,
+        0.0103,
+        1.0,
+        0.0141,
+        0.0113
+      ],
+      [
+        0.0121,
+        0.0121,
+        0.0154,
+        0.0059,
+        0.0205,
+        0.0036,
+        0.0106,
+        0.0202,
+        0.0242,
+        0.0141,
+        1.0,
+        0.0147
+      ],
+      [
+        0.0102,
+        0.0102,
+        0.0132,
+        0.0078,
+        0.0059,
+        0.0035,
+        0.0216,
+        0.0251,
+        0.0095,
+        0.0113,
+        0.0147,
+        1.0
+      ]
+    ]
+  },
+  "confusion_matrix": {
+    "TP": 6,
+    "FP": 0,
+    "FN": 4,
+    "TN": 56
+  },
+  "precision": 1.0,
+  "recall": 0.6,
+  "f1_score": 0.75,
+  "end_to_end_elapsed_ms": 80.51,
+  "ranked_pairs": [
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc02_ir_exact_copy.txt",
+      "similarity": 1.0,
+      "jaccard_baseline": 1.0,
+      "above_threshold": true,
+      "overlap_level": "High overlap \u2014 priority review",
+      "passage_match_count": 9,
+      "max_passage_overlap": 1.0,
+      "quoted_passage_count": 0,
+      "passages": [
+        {
+          "sentence_a": "Information retrieval is the systematic process of obtaining relevant documents from a large unstructured collection in response to a user query.",
+          "sentence_b": "Information retrieval is the systematic process of obtaining relevant documents from a large unstructured collection in response to a user query.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 17,
+          "spans_a": [
+            [
+              0,
+              144
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              144
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a large unstructured collection in",
+            "collection in response to a",
+            "documents from a large unstructured"
+          ]
+        },
+        {
+          "sentence_a": "In recent years, the rapid growth of digital libraries and academic archives has made automated indexing essential for efficient access.",
+          "sentence_b": "In recent years, the rapid growth of digital libraries and academic archives has made automated indexing essential for efficient access.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 16,
+          "spans_a": [
+            [
+              0,
+              135
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              135
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "academic archives has made automated",
+            "and academic archives has made",
+            "archives has made automated indexing"
+          ]
+        },
+        {
+          "sentence_a": "A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords.",
+          "sentence_b": "A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 17,
+          "spans_a": [
+            [
+              0,
+              127
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              127
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a classic vector space model",
+            "a simple bag of unweighted",
+            "a weighted term vector rather"
+          ]
+        },
+        {
+          "sentence_a": "Term frequency measures how often a word appears within a single document, while inverse document frequency down-weights terms that occur across nearly every file in the corpus.",
+          "sentence_b": "Term frequency measures how often a word appears within a single document, while inverse document frequency down-weights terms that occur across nearly every file in the corpus.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 24,
+          "spans_a": [
+            [
+              0,
+              176
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              176
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a single document while inverse",
+            "a word appears within a",
+            "across nearly every file in"
+          ]
+        },
+        {
+          "sentence_a": "Multiplying these two factors produces TF-IDF weights that emphasize distinctive vocabulary.",
+          "sentence_b": "Multiplying these two factors produces TF-IDF weights that emphasize distinctive vocabulary.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 8,
+          "spans_a": [
+            [
+              0,
+              91
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              91
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "factors produces tf idf weights",
+            "idf weights that emphasize distinctive",
+            "multiplying these two factors produces"
+          ]
+        },
+        {
+          "sentence_a": "Once documents are encoded as numerical vectors, pairwise cosine similarity calculates the cosine of the angle between any two vectors.",
+          "sentence_b": "Once documents are encoded as numerical vectors, pairwise cosine similarity calculates the cosine of the angle between any two vectors.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 16,
+          "spans_a": [
+            [
+              0,
+              134
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              134
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "angle between any two vectors",
+            "are encoded as numerical vectors",
+            "as numerical vectors pairwise cosine"
+          ]
+        },
+        {
+          "sentence_a": "Because cosine similarity normalizes for vector length, a concise summary and a longer essay covering identical arguments still receive a comparable score.",
+          "sentence_b": "Because cosine similarity normalizes for vector length, a concise summary and a longer essay covering identical arguments still receive a comparable score.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 18,
+          "spans_a": [
+            [
+              0,
+              154
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              154
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a concise summary and a",
+            "a longer essay covering identical",
+            "and a longer essay covering"
+          ]
+        },
+        {
+          "sentence_a": "However, lexical overlap alone cannot determine intent, distinguish proper attribution from copying, or detect sophisticated paraphrasing.",
+          "sentence_b": "However, lexical overlap alone cannot determine intent, distinguish proper attribution from copying, or detect sophisticated paraphrasing.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 12,
+          "spans_a": [
+            [
+              0,
+              137
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              137
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "alone cannot determine intent distinguish",
+            "attribution from copying or detect",
+            "cannot determine intent distinguish proper"
+          ]
+        },
+        {
+          "sentence_a": "In conclusion, practical screening systems combine document-level ranking with passage-level overlap checks so human reviewers can inspect candidate matches responsibly and make informed academic judgments.",
+          "sentence_b": "In conclusion, practical screening systems combine document-level ranking with passage-level overlap checks so human reviewers can inspect candidate matches responsibly and make informed academic judgments.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 23,
+          "spans_a": [
+            [
+              0,
+              205
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              205
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "and make informed academic judgments",
+            "can inspect candidate matches responsibly",
+            "candidate matches responsibly and make"
+          ]
+        }
+      ],
+      "ground_truth_related": true,
+      "category": "exact_copy"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc03_ir_near_duplicate.txt",
+      "similarity": 0.6038,
+      "jaccard_baseline": 0.675,
+      "above_threshold": true,
+      "overlap_level": "Moderate overlap \u2014 review recommended",
+      "passage_match_count": 2,
+      "max_passage_overlap": 0.4783,
+      "quoted_passage_count": 0,
+      "passages": [
+        {
+          "sentence_a": "A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords.",
+          "sentence_b": "A classic vector space model encodes each document as a weighted term vector rather than a simple bag of unweighted words.",
+          "overlap": 0.4783,
+          "containment": 0.6471,
+          "shared_ngram_count": 11,
+          "spans_a": [
+            [
+              0,
+              28
+            ],
+            [
+              40,
+              118
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              28
+            ],
+            [
+              37,
+              115
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a classic vector space model",
+            "a simple bag of unweighted",
+            "a weighted term vector rather"
+          ]
+        },
+        {
+          "sentence_a": "In recent years, the rapid growth of digital libraries and academic archives has made automated indexing essential for efficient access.",
+          "sentence_b": "In recent years, the rapid expansion of digital libraries and academic archives has made automated indexing essential for reliable access.",
+          "overlap": 0.3913,
+          "containment": 0.5625,
+          "shared_ngram_count": 9,
+          "spans_a": [
+            [
+              0,
+              26
+            ],
+            [
+              34,
+              118
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              26
+            ],
+            [
+              37,
+              121
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "academic archives has made automated",
+            "and academic archives has made",
+            "archives has made automated indexing"
+          ]
+        }
+      ],
+      "ground_truth_related": true,
+      "category": "near_duplicate"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc03_ir_near_duplicate.txt",
+      "similarity": 0.6038,
+      "jaccard_baseline": 0.675,
+      "above_threshold": true,
+      "overlap_level": "Moderate overlap \u2014 review recommended",
+      "passage_match_count": 2,
+      "max_passage_overlap": 0.4783,
+      "quoted_passage_count": 0,
+      "passages": [
+        {
+          "sentence_a": "A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords.",
+          "sentence_b": "A classic vector space model encodes each document as a weighted term vector rather than a simple bag of unweighted words.",
+          "overlap": 0.4783,
+          "containment": 0.6471,
+          "shared_ngram_count": 11,
+          "spans_a": [
+            [
+              0,
+              28
+            ],
+            [
+              40,
+              118
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              28
+            ],
+            [
+              37,
+              115
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a classic vector space model",
+            "a simple bag of unweighted",
+            "a weighted term vector rather"
+          ]
+        },
+        {
+          "sentence_a": "In recent years, the rapid growth of digital libraries and academic archives has made automated indexing essential for efficient access.",
+          "sentence_b": "In recent years, the rapid expansion of digital libraries and academic archives has made automated indexing essential for reliable access.",
+          "overlap": 0.3913,
+          "containment": 0.5625,
+          "shared_ngram_count": 9,
+          "spans_a": [
+            [
+              0,
+              26
+            ],
+            [
+              34,
+              118
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              26
+            ],
+            [
+              37,
+              121
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "academic archives has made automated",
+            "and academic archives has made",
+            "archives has made automated indexing"
+          ]
+        }
+      ],
+      "ground_truth_related": true,
+      "category": "near_duplicate"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc04_ir_partial_copy.txt",
+      "similarity": 0.53,
+      "jaccard_baseline": 0.4414,
+      "above_threshold": true,
+      "overlap_level": "Moderate overlap \u2014 review recommended",
+      "passage_match_count": 6,
+      "max_passage_overlap": 1.0,
+      "quoted_passage_count": 0,
+      "passages": [
+        {
+          "sentence_a": "A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords.",
+          "sentence_b": "A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 17,
+          "spans_a": [
+            [
+              0,
+              127
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              127
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a classic vector space model",
+            "a simple bag of unweighted",
+            "a weighted term vector rather"
+          ]
+        },
+        {
+          "sentence_a": "Term frequency measures how often a word appears within a single document, while inverse document frequency down-weights terms that occur across nearly every file in the corpus.",
+          "sentence_b": "Term frequency measures how often a word appears within a single document, while inverse document frequency down-weights terms that occur across nearly every file in the corpus.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 24,
+          "spans_a": [
+            [
+              0,
+              176
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              176
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a single document while inverse",
+            "a word appears within a",
+            "across nearly every file in"
+          ]
+        },
+        {
+          "sentence_a": "Multiplying these two factors produces TF-IDF weights that emphasize distinctive vocabulary.",
+          "sentence_b": "Multiplying these two factors produces TF-IDF weights that emphasize distinctive vocabulary.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 8,
+          "spans_a": [
+            [
+              0,
+              91
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              91
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "factors produces tf idf weights",
+            "idf weights that emphasize distinctive",
+            "multiplying these two factors produces"
+          ]
+        },
+        {
+          "sentence_a": "Once documents are encoded as numerical vectors, pairwise cosine similarity calculates the cosine of the angle between any two vectors.",
+          "sentence_b": "Once documents are encoded as numerical vectors, pairwise cosine similarity calculates the cosine of the angle between any two vectors.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 16,
+          "spans_a": [
+            [
+              0,
+              134
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              134
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "angle between any two vectors",
+            "are encoded as numerical vectors",
+            "as numerical vectors pairwise cosine"
+          ]
+        },
+        {
+          "sentence_a": "Because cosine similarity normalizes for vector length, a concise summary and a longer essay covering identical arguments still receive a comparable score.",
+          "sentence_b": "Because cosine similarity normalizes for vector length, a concise summary and a longer essay covering identical arguments still receive a comparable score.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 18,
+          "spans_a": [
+            [
+              0,
+              154
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              154
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a concise summary and a",
+            "a longer essay covering identical",
+            "and a longer essay covering"
+          ]
+        },
+        {
+          "sentence_a": "However, lexical overlap alone cannot determine intent, distinguish proper attribution from copying, or detect sophisticated paraphrasing.",
+          "sentence_b": "However, lexical overlap alone cannot determine intent, distinguish proper attribution from copying, or detect sophisticated paraphrasing.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 12,
+          "spans_a": [
+            [
+              0,
+              137
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              137
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "alone cannot determine intent distinguish",
+            "attribution from copying or detect",
+            "cannot determine intent distinguish proper"
+          ]
+        }
+      ],
+      "ground_truth_related": true,
+      "category": "partial_copy"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc04_ir_partial_copy.txt",
+      "similarity": 0.53,
+      "jaccard_baseline": 0.4414,
+      "above_threshold": true,
+      "overlap_level": "Moderate overlap \u2014 review recommended",
+      "passage_match_count": 6,
+      "max_passage_overlap": 1.0,
+      "quoted_passage_count": 0,
+      "passages": [
+        {
+          "sentence_a": "A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords.",
+          "sentence_b": "A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 17,
+          "spans_a": [
+            [
+              0,
+              127
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              127
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a classic vector space model",
+            "a simple bag of unweighted",
+            "a weighted term vector rather"
+          ]
+        },
+        {
+          "sentence_a": "Term frequency measures how often a word appears within a single document, while inverse document frequency down-weights terms that occur across nearly every file in the corpus.",
+          "sentence_b": "Term frequency measures how often a word appears within a single document, while inverse document frequency down-weights terms that occur across nearly every file in the corpus.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 24,
+          "spans_a": [
+            [
+              0,
+              176
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              176
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a single document while inverse",
+            "a word appears within a",
+            "across nearly every file in"
+          ]
+        },
+        {
+          "sentence_a": "Multiplying these two factors produces TF-IDF weights that emphasize distinctive vocabulary.",
+          "sentence_b": "Multiplying these two factors produces TF-IDF weights that emphasize distinctive vocabulary.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 8,
+          "spans_a": [
+            [
+              0,
+              91
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              91
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "factors produces tf idf weights",
+            "idf weights that emphasize distinctive",
+            "multiplying these two factors produces"
+          ]
+        },
+        {
+          "sentence_a": "Once documents are encoded as numerical vectors, pairwise cosine similarity calculates the cosine of the angle between any two vectors.",
+          "sentence_b": "Once documents are encoded as numerical vectors, pairwise cosine similarity calculates the cosine of the angle between any two vectors.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 16,
+          "spans_a": [
+            [
+              0,
+              134
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              134
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "angle between any two vectors",
+            "are encoded as numerical vectors",
+            "as numerical vectors pairwise cosine"
+          ]
+        },
+        {
+          "sentence_a": "Because cosine similarity normalizes for vector length, a concise summary and a longer essay covering identical arguments still receive a comparable score.",
+          "sentence_b": "Because cosine similarity normalizes for vector length, a concise summary and a longer essay covering identical arguments still receive a comparable score.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 18,
+          "spans_a": [
+            [
+              0,
+              154
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              154
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a concise summary and a",
+            "a longer essay covering identical",
+            "and a longer essay covering"
+          ]
+        },
+        {
+          "sentence_a": "However, lexical overlap alone cannot determine intent, distinguish proper attribution from copying, or detect sophisticated paraphrasing.",
+          "sentence_b": "However, lexical overlap alone cannot determine intent, distinguish proper attribution from copying, or detect sophisticated paraphrasing.",
+          "overlap": 1.0,
+          "containment": 1.0,
+          "shared_ngram_count": 12,
+          "spans_a": [
+            [
+              0,
+              137
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              137
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "alone cannot determine intent distinguish",
+            "attribution from copying or detect",
+            "cannot determine intent distinguish proper"
+          ]
+        }
+      ],
+      "ground_truth_related": true,
+      "category": "partial_copy"
+    },
+    {
+      "document_a": "doc03_ir_near_duplicate.txt",
+      "document_b": "doc04_ir_partial_copy.txt",
+      "similarity": 0.3315,
+      "jaccard_baseline": 0.3419,
+      "above_threshold": true,
+      "overlap_level": "Moderate overlap \u2014 review recommended",
+      "passage_match_count": 1,
+      "max_passage_overlap": 0.4783,
+      "quoted_passage_count": 0,
+      "passages": [
+        {
+          "sentence_a": "A classic vector space model encodes each document as a weighted term vector rather than a simple bag of unweighted words.",
+          "sentence_b": "A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords.",
+          "overlap": 0.4783,
+          "containment": 0.6471,
+          "shared_ngram_count": 11,
+          "spans_a": [
+            [
+              0,
+              28
+            ],
+            [
+              37,
+              115
+            ]
+          ],
+          "spans_b": [
+            [
+              0,
+              28
+            ],
+            [
+              40,
+              118
+            ]
+          ],
+          "has_quote_or_citation": false,
+          "shared_ngrams_preview": [
+            "a classic vector space model",
+            "a simple bag of unweighted",
+            "a weighted term vector rather"
+          ]
+        }
+      ],
+      "ground_truth_related": true,
+      "category": "partial_copy"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc06_ir_cited_quote.txt",
+      "similarity": 0.103,
+      "jaccard_baseline": 0.0957,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 1,
+      "max_passage_overlap": 0.68,
+      "quoted_passage_count": 1,
+      "passages": [
+        {
+          "sentence_a": "Information retrieval is the systematic process of obtaining relevant documents from a large unstructured collection in response to a user query.",
+          "sentence_b": "As one introductory handbook explains, \"Information retrieval is the systematic process of obtaining relevant documents from a large unstructured collection in response to a user query.\" (Smith, 2024, p.",
+          "overlap": 0.68,
+          "containment": 1.0,
+          "shared_ngram_count": 17,
+          "spans_a": [
+            [
+              0,
+              144
+            ]
+          ],
+          "spans_b": [
+            [
+              40,
+              184
+            ]
+          ],
+          "has_quote_or_citation": true,
+          "shared_ngrams_preview": [
+            "a large unstructured collection in",
+            "collection in response to a",
+            "documents from a large unstructured"
+          ]
+        }
+      ],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc06_ir_cited_quote.txt",
+      "similarity": 0.103,
+      "jaccard_baseline": 0.0957,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 1,
+      "max_passage_overlap": 0.68,
+      "quoted_passage_count": 1,
+      "passages": [
+        {
+          "sentence_a": "Information retrieval is the systematic process of obtaining relevant documents from a large unstructured collection in response to a user query.",
+          "sentence_b": "As one introductory handbook explains, \"Information retrieval is the systematic process of obtaining relevant documents from a large unstructured collection in response to a user query.\" (Smith, 2024, p.",
+          "overlap": 0.68,
+          "containment": 1.0,
+          "shared_ngram_count": 17,
+          "spans_a": [
+            [
+              0,
+              144
+            ]
+          ],
+          "spans_b": [
+            [
+              40,
+              184
+            ]
+          ],
+          "has_quote_or_citation": true,
+          "shared_ngrams_preview": [
+            "a large unstructured collection in",
+            "collection in response to a",
+            "documents from a large unstructured"
+          ]
+        }
+      ],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc03_ir_near_duplicate.txt",
+      "document_b": "doc06_ir_cited_quote.txt",
+      "similarity": 0.0933,
+      "jaccard_baseline": 0.1081,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc03_ir_near_duplicate.txt",
+      "document_b": "doc07_ir_same_topic.txt",
+      "similarity": 0.0548,
+      "jaccard_baseline": 0.099,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc07_ir_same_topic.txt",
+      "similarity": 0.0497,
+      "jaccard_baseline": 0.0928,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc07_ir_same_topic.txt",
+      "similarity": 0.0497,
+      "jaccard_baseline": 0.0928,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc04_ir_partial_copy.txt",
+      "document_b": "doc07_ir_same_topic.txt",
+      "similarity": 0.042,
+      "jaccard_baseline": 0.0683,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc07_ir_same_topic.txt",
+      "document_b": "doc08_ir_common_phrases.txt",
+      "similarity": 0.041,
+      "jaccard_baseline": 0.055,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc03_ir_near_duplicate.txt",
+      "document_b": "doc05_ir_paraphrased.txt",
+      "similarity": 0.0389,
+      "jaccard_baseline": 0.0761,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": true,
+      "category": "paraphrased"
+    },
+    {
+      "document_a": "doc03_ir_near_duplicate.txt",
+      "document_b": "doc08_ir_common_phrases.txt",
+      "similarity": 0.0385,
+      "jaccard_baseline": 0.0695,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc04_ir_partial_copy.txt",
+      "document_b": "doc06_ir_cited_quote.txt",
+      "similarity": 0.0381,
+      "jaccard_baseline": 0.0545,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc06_ir_cited_quote.txt",
+      "document_b": "doc07_ir_same_topic.txt",
+      "similarity": 0.0373,
+      "jaccard_baseline": 0.0588,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc05_ir_paraphrased.txt",
+      "similarity": 0.0364,
+      "jaccard_baseline": 0.0758,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": true,
+      "category": "paraphrased"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc05_ir_paraphrased.txt",
+      "similarity": 0.0364,
+      "jaccard_baseline": 0.0758,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": true,
+      "category": "paraphrased"
+    },
+    {
+      "document_a": "doc04_ir_partial_copy.txt",
+      "document_b": "doc05_ir_paraphrased.txt",
+      "similarity": 0.0358,
+      "jaccard_baseline": 0.0732,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": true,
+      "category": "paraphrased"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc08_ir_common_phrases.txt",
+      "similarity": 0.0341,
+      "jaccard_baseline": 0.0579,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc08_ir_common_phrases.txt",
+      "similarity": 0.0341,
+      "jaccard_baseline": 0.0579,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc05_ir_paraphrased.txt",
+      "document_b": "doc08_ir_common_phrases.txt",
+      "similarity": 0.0325,
+      "jaccard_baseline": 0.0547,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc05_ir_paraphrased.txt",
+      "document_b": "doc06_ir_cited_quote.txt",
+      "similarity": 0.0316,
+      "jaccard_baseline": 0.0433,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc05_ir_paraphrased.txt",
+      "document_b": "doc07_ir_same_topic.txt",
+      "similarity": 0.0279,
+      "jaccard_baseline": 0.0569,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc04_ir_partial_copy.txt",
+      "document_b": "doc08_ir_common_phrases.txt",
+      "similarity": 0.0272,
+      "jaccard_baseline": 0.0452,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc08_ir_common_phrases.txt",
+      "document_b": "doc09_database_systems.txt",
+      "similarity": 0.0261,
+      "jaccard_baseline": 0.043,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc07_ir_same_topic.txt",
+      "document_b": "doc09_database_systems.txt",
+      "similarity": 0.0256,
+      "jaccard_baseline": 0.0354,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc08_ir_common_phrases.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0251,
+      "jaccard_baseline": 0.0398,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc09_database_systems.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0242,
+      "jaccard_baseline": 0.0258,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc06_ir_cited_quote.txt",
+      "document_b": "doc09_database_systems.txt",
+      "similarity": 0.0233,
+      "jaccard_baseline": 0.0365,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc09_database_systems.txt",
+      "similarity": 0.0227,
+      "jaccard_baseline": 0.0428,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc09_database_systems.txt",
+      "similarity": 0.0227,
+      "jaccard_baseline": 0.0428,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc03_ir_near_duplicate.txt",
+      "document_b": "doc09_database_systems.txt",
+      "similarity": 0.022,
+      "jaccard_baseline": 0.043,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc07_ir_same_topic.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0216,
+      "jaccard_baseline": 0.0329,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc05_ir_paraphrased.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0205,
+      "jaccard_baseline": 0.0284,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc08_ir_common_phrases.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0202,
+      "jaccard_baseline": 0.0302,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc06_ir_cited_quote.txt",
+      "document_b": "doc08_ir_common_phrases.txt",
+      "similarity": 0.0181,
+      "jaccard_baseline": 0.0302,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc05_ir_paraphrased.txt",
+      "document_b": "doc09_database_systems.txt",
+      "similarity": 0.0165,
+      "jaccard_baseline": 0.03,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc04_ir_partial_copy.txt",
+      "document_b": "doc09_database_systems.txt",
+      "similarity": 0.0157,
+      "jaccard_baseline": 0.0306,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc03_ir_near_duplicate.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0154,
+      "jaccard_baseline": 0.0302,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc11_climate_unrelated.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0147,
+      "jaccard_baseline": 0.0239,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc10_cardiology_unrelated.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0141,
+      "jaccard_baseline": 0.0208,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc03_ir_near_duplicate.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0132,
+      "jaccard_baseline": 0.0245,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0121,
+      "jaccard_baseline": 0.0198,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0121,
+      "jaccard_baseline": 0.0198,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc10_cardiology_unrelated.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0113,
+      "jaccard_baseline": 0.0152,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc07_ir_same_topic.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0106,
+      "jaccard_baseline": 0.0189,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc09_database_systems.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "similarity": 0.0103,
+      "jaccard_baseline": 0.0221,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0102,
+      "jaccard_baseline": 0.0194,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0102,
+      "jaccard_baseline": 0.0194,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc09_database_systems.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0095,
+      "jaccard_baseline": 0.015,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc08_ir_common_phrases.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "similarity": 0.0089,
+      "jaccard_baseline": 0.016,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc01_ir_source.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "similarity": 0.0085,
+      "jaccard_baseline": 0.0159,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc02_ir_exact_copy.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "similarity": 0.0085,
+      "jaccard_baseline": 0.0159,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc04_ir_partial_copy.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0078,
+      "jaccard_baseline": 0.014,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc04_ir_partial_copy.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0059,
+      "jaccard_baseline": 0.0095,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc05_ir_paraphrased.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0059,
+      "jaccard_baseline": 0.0091,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc06_ir_cited_quote.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "similarity": 0.0036,
+      "jaccard_baseline": 0.0051,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc06_ir_cited_quote.txt",
+      "document_b": "doc11_climate_unrelated.txt",
+      "similarity": 0.0036,
+      "jaccard_baseline": 0.0048,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc06_ir_cited_quote.txt",
+      "document_b": "doc12_agriculture_unrelated.txt",
+      "similarity": 0.0035,
+      "jaccard_baseline": 0.0047,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc07_ir_same_topic.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "similarity": 0.0034,
+      "jaccard_baseline": 0.005,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc03_ir_near_duplicate.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "similarity": 0.0026,
+      "jaccard_baseline": 0.0053,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc05_ir_paraphrased.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "similarity": 0.0022,
+      "jaccard_baseline": 0.005,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    },
+    {
+      "document_a": "doc04_ir_partial_copy.txt",
+      "document_b": "doc10_cardiology_unrelated.txt",
+      "similarity": 0.0,
+      "jaccard_baseline": 0.0,
+      "above_threshold": false,
+      "overlap_level": "Low overlap",
+      "passage_match_count": 0,
+      "max_passage_overlap": 0.0,
+      "quoted_passage_count": 0,
+      "passages": [],
+      "ground_truth_related": false,
+      "category": "negative"
+    }
+  ]
+}

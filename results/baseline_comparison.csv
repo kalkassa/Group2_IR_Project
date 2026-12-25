@@ -1,0 +1,5 @@
+Condition,VocabSize,MeanRuntimeMs,StdRuntimeMs,MeanPosScore,MeanNegScore,ScoreGap,AvgPrecision,TP_0.30,FP_0.30,FN_0.30,TN_0.30,Precision_0.30,Recall_0.30,F1_0.30,BestThreshold,BestF1,BestPrecision,BestRecall
+"Baseline A: Token-Set Jaccard (stemmed, no stopwords)",-,18.781,3.741,0.3876,0.0367,0.3508,0.8335,6,0,4,56,1.0,0.6,0.75,0.15,0.75,1.0,0.6
+"Baseline B: Raw TF-IDF (unigram, no stopwords/stemming)",995,11.819,4.266,0.4781,0.0855,0.3926,0.7229,6,0,4,56,1.0,0.6,0.75,0.2,0.75,1.0,0.6
+"Variant C: Preprocessed TF-IDF (unigram, stemmed, sublinear)",775,30.574,7.687,0.4489,0.0474,0.4014,0.7814,6,0,4,56,1.0,0.6,0.75,0.2,0.75,1.0,0.6
+"Proposed: Preprocessed TF-IDF (1-2 gram, stemmed, sublinear)",1873,28.636,4.091,0.3747,0.0241,0.3505,0.7814,6,0,4,56,1.0,0.6,0.75,0.15,0.75,1.0,0.6

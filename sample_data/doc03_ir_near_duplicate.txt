@@ -1,0 +1,7 @@
+Information retrieval is the systematic process of retrieving relevant documents from a huge unstructured collection in response to a user query. In recent years, the rapid expansion of digital libraries and academic archives has made automated indexing essential for reliable access.
+
+A classic vector space model encodes each document as a weighted term vector rather than a simple bag of unweighted words. Term frequency counts how often a word appears inside a single document, whereas inverse document frequency reduces weights for terms that occur across nearly every file in the corpus. Multiplying these factors produces TF-IDF weights that highlight distinctive vocabulary.
+
+In conclusion, practical screening tools combine document-level ranking with passage-level overlap inspection so human reviewers can evaluate candidate matches responsibly and reach informed academic decisions.
+
+After documents are represented as numerical vectors, pairwise cosine similarity computes the cosine of the angle separating any two vectors. Because cosine similarity normalizes for document length, a brief summary and a longer report covering identical arguments still receive a similar score. Nevertheless, lexical overlap alone cannot establish intent, separate proper citation from copying, or catch deep paraphrasing.

@@ -1,0 +1,7 @@
+The human heart functions as a four-chambered muscular pump driving continuous circulation throughout the arterial and venous networks. Deoxygenated blood enters the right atrium from systemic veins, passes into the right ventricle, and travels through the pulmonary artery toward the lungs for gas exchange.
+
+Oxygen-rich blood returns via the pulmonary veins to the left atrium before forceful contraction of the thick-walled left ventricle distributes nutrients and oxygen across vital organs. One-way cardiac valves maintain forward pressure gradients and prevent regurgitation between consecutive beats.
+
+Electrical conduction begins at the sinoatrial node, pauses briefly at the atrioventricular node, and spreads rapidly along Purkinje fibers to synchronize ventricular systole. Electrocardiograms record these bioelectric potentials non-invasively to diagnose arrhythmias, ischemia, and conduction blocks in clinical cardiology.
+
+Regular aerobic exercise strengthens myocardial efficiency, lowers resting pulse rates, and supports healthy vascular elasticity over the course of adulthood.

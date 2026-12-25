@@ -1,0 +1,7 @@
+Solar photovoltaic arrays convert incoming sunlight directly into direct-current electricity through the photoelectric effect inside semiconductor junctions. Monocrystalline silicon panels achieve higher conversion efficiency than polycrystalline modules, though thin-film alternatives reduce manufacturing mass on curved rooftops.
+
+Grid-scale renewable integration requires balancing intermittent afternoon generation against evening residential peak demand. Utility operators combine lithium-ion battery storage, pumped hydro reservoirs, and high-voltage transmission interconnections to stabilize voltage and frequency across regional power networks.
+
+Lifecycle carbon assessments show that solar panels recoup their fabrication energy within a few operating years, emitting zero operational greenhouse gases thereafter. Declining inverter costs and smart net-metering tariffs have accelerated adoption in sunny rural microgrids lacking reliable diesel fuel supply.
+
+Ongoing perovskite-silicon tandem research aims to surpass conventional efficiency ceilings while extending outdoor durability against moisture and thermal cycling.

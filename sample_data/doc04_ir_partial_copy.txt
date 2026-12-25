@@ -1,0 +1,7 @@
+Usability plays a major role in modern search interfaces used by university students and faculty researchers. Clean layout, fast response times, and clear snippets help readers decide whether an item deserves full inspection before opening a lengthy file.
+
+A classic vector space model represents each document as a weighted term vector rather than a simple bag of unweighted keywords. Term frequency measures how often a word appears within a single document, while inverse document frequency down-weights terms that occur across nearly every file in the corpus. Multiplying these two factors produces TF-IDF weights that emphasize distinctive vocabulary.
+
+Interactive dashboards also benefit from transparent threshold controls. When instructors can adjust sensitivity and export structured CSV or JSON reports, the screening workflow becomes far more auditable during departmental review meetings.
+
+Once documents are encoded as numerical vectors, pairwise cosine similarity calculates the cosine of the angle between any two vectors. Because cosine similarity normalizes for vector length, a concise summary and a longer essay covering identical arguments still receive a comparable score. However, lexical overlap alone cannot determine intent, distinguish proper attribution from copying, or detect sophisticated paraphrasing.

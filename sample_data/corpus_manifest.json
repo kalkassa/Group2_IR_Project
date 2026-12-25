@@ -1,0 +1,52 @@
+{
+  "corpus_name": "Group 2 Academic Similarity Screening Sample Corpus",
+  "version": "1.0",
+  "created_date": "2026-12-25",
+  "source": "Authored specifically for this IRS assignment; contains no confidential student or employee records.",
+  "license": "CC0-1.0 / Educational use within Group 2 IRS project",
+  "language": "English",
+  "format": "UTF-8 plain text (.txt), plus demo format files in format_demos/",
+  "document_count": 12,
+  "total_pairs": 66,
+  "limitations": [
+    "Small synthetic benchmark (12 short essays, ~160-200 words each) designed for controlled ablation and failure-mode demonstration, not statistical generalization to full-length university theses.",
+    "English only; cross-lingual plagiarism and non-Latin scripts are outside scope.",
+    "Paraphrase example tests human-style lexical substitution rather than automated LLM rewriting."
+  ],
+  "documents": {
+    "doc01_ir_source.txt": {"role": "source", "topic": "Information Retrieval"},
+    "doc02_ir_exact_copy.txt": {"role": "exact_copy", "topic": "Information Retrieval"},
+    "doc03_ir_near_duplicate.txt": {"role": "near_duplicate", "topic": "Information Retrieval"},
+    "doc04_ir_partial_copy.txt": {"role": "partial_copy", "topic": "Information Retrieval"},
+    "doc05_ir_paraphrased.txt": {"role": "paraphrased_source", "topic": "Information Retrieval"},
+    "doc06_ir_cited_quote.txt": {"role": "legitimate_cited_quote", "topic": "Information Retrieval"},
+    "doc07_ir_same_topic.txt": {"role": "independent_same_topic", "topic": "Information Retrieval"},
+    "doc08_ir_common_phrases.txt": {"role": "boilerplate_phrases", "topic": "Software Engineering"},
+    "doc09_database_systems.txt": {"role": "related_cs_topic", "topic": "Database Systems"},
+    "doc10_cardiology_unrelated.txt": {"role": "unrelated", "topic": "Cardiology"},
+    "doc11_climate_unrelated.txt": {"role": "unrelated", "topic": "Renewable Energy"},
+    "doc12_agriculture_unrelated.txt": {"role": "unrelated", "topic": "Agriculture"}
+  },
+  "ground_truth_positive_pairs": [
+    ["doc01_ir_source.txt", "doc02_ir_exact_copy.txt", "exact_copy"],
+    ["doc01_ir_source.txt", "doc03_ir_near_duplicate.txt", "near_duplicate"],
+    ["doc01_ir_source.txt", "doc04_ir_partial_copy.txt", "partial_copy"],
+    ["doc01_ir_source.txt", "doc05_ir_paraphrased.txt", "paraphrased"],
+    ["doc02_ir_exact_copy.txt", "doc03_ir_near_duplicate.txt", "near_duplicate"],
+    ["doc02_ir_exact_copy.txt", "doc04_ir_partial_copy.txt", "partial_copy"],
+    ["doc02_ir_exact_copy.txt", "doc05_ir_paraphrased.txt", "paraphrased"],
+    ["doc03_ir_near_duplicate.txt", "doc04_ir_partial_copy.txt", "partial_copy"],
+    ["doc03_ir_near_duplicate.txt", "doc05_ir_paraphrased.txt", "paraphrased"],
+    ["doc04_ir_partial_copy.txt", "doc05_ir_paraphrased.txt", "paraphrased"]
+  ],
+  "ground_truth_notes": {
+    "positive_pairs_count": 10,
+    "negative_pairs_count": 56,
+    "hard_false_negative_category": "paraphrased (4 pairs involving doc05_ir_paraphrased.txt)",
+    "hard_false_positive_traps": [
+      "Pairs with doc06_ir_cited_quote.txt (contains one properly quoted and cited sentence)",
+      "Pairs with doc07_ir_same_topic.txt (independent essay sharing Information Retrieval domain terms)",
+      "Pairs with doc08_ir_common_phrases.txt (shared boilerplate academic transitions)"
+    ]
+  }
+}

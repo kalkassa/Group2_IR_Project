@@ -1,0 +1,7 @@
+Web search engines evaluate billions of pages by building inverted indexes that map individual words to posting lists containing document identifiers and positional offsets. Fast list intersection allows query processors to retrieve candidate web pages within milliseconds even under heavy concurrent traffic.
+
+Ranking quality is commonly measured using offline test collections such as Cranfield-style benchmarks or TREC tracks. Precision quantifies the proportion of returned items judged pertinent, whereas recall captures the fraction of all truly relevant items successfully discovered. Mean average precision and normalized discounted cumulative gain further reward placing stronger matches near the top of the ranked list.
+
+Modern retrieval research also explores query expansion, relevance feedback, and dense neural embeddings to overcome vocabulary mismatch when users phrase requests differently from authors. Combining lexical signals such as BM25 with semantic encoders typically yields more resilient search performance across heterogeneous domains.
+
+Evaluating experimental trade-offs requires documenting corpus size, tokenization choices, and significance testing so independent laboratories can reproduce published improvements without ambiguity.

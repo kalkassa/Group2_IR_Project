@@ -1,0 +1,7 @@
+Academic search portals support literature exploration by parsing uploaded bibliographies, extracting publication metadata, and surfacing related conference papers. Students completing thesis proposals rely on these catalogs to map prior findings and avoid overlooking key empirical benchmarks.
+
+As one introductory handbook explains, "Information retrieval is the systematic process of obtaining relevant documents from a large unstructured collection in response to a user query." (Smith, 2024, p. 12). Properly credited quotations establish foundational definitions while keeping the author's original analytical contribution clearly separated from background references.
+
+Beyond scholarly citation management, campus libraries must consider accessibility, screen-reader navigation, and mobile responsiveness when deploying discovery platforms. Designing inclusive interfaces guarantees equitable access for every learner regardless of assistive hardware.
+
+Future library upgrades should audit metadata completeness, expand open-access journal coverage, and provide transparent tutorials on formulating effective Boolean queries and evaluating peer-reviewed sources critically.
